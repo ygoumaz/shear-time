@@ -3,4 +3,6 @@ Flask-SQLAlchemy
 Flask-Cors
 Flask-Migrate
 gunicorn
-psycopg2
+psycopg2-binary
+pytest
+hypothesis

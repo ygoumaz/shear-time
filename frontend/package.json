@@ -17,12 +17,19 @@
     "web-vitals": "^4.2.4"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.0"
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "fast-check": "^3.15.1",
+    "serve": "^14.2.6"
   },
   "scripts": {
     "start": "react-scripts start",
+    "prebuild": "node scripts/validate-api-url.js",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:scripts": "jest --config scripts/jest.config.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

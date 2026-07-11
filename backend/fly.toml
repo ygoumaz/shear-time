@@ -1,0 +1,31 @@
+app = "coiffeuse-backend"
+primary_region = "cdg"
+
+[build]
+
+[env]
+  FLASK_DEBUG = "False"
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
+
+[[mounts]]
+  source = "coiffeuse_data"
+  destination = "/data"
+
+[checks]
+  [checks.health]
+    type = "http"
+    path = "/"
+    interval = "15s"
+    timeout = "5s"
